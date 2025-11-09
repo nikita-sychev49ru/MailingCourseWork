@@ -20,6 +20,4 @@ class Command(BaseCommand):
             call_command("loaddata", fixture_path)
             self.stdout.write(self.style.SUCCESS("Successfully loaded fixture data"))
         else:
-            self.stdout.write(
-                self.style.ERROR(f"Fixture file not found: {fixture_path}")
-            )
+            self.stdout.write(self.style.ERROR(f"Fixture file not found: {fixture_path}"))

@@ -60,9 +60,7 @@ class CustomUserUpdateView(LoginRequiredMixin, UpdateView):
         if user.has_perm("users.can_blocked_user"):
             return CustomUserManagerForm
         else:
-            raise PermissionDenied(
-                "У вас нет прав для редактирования этого профиля пользователя"
-            )
+            raise PermissionDenied("У вас нет прав для редактирования этого профиля пользователя")
 
     def get_object(self, queryset=None):
         pk = self.kwargs.get("pk")

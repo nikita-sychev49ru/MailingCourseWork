@@ -18,18 +18,14 @@ urlpatterns = [
     path("register/", views.RegisterView.as_view(), name="register"),
     path(
         "login/",
-        LoginView.as_view(
-            form_class=CustomAuthenticationForm, template_name="registration/login.html"
-        ),
+        LoginView.as_view(form_class=CustomAuthenticationForm, template_name="registration/login.html"),
         name="login",
     ),
     path("logout/", LogoutView.as_view(next_page="mailing:home"), name="logout"),
     path("user_info/<int:pk>/", views.CustomUserDetailView.as_view(), name="user_info"),
     path("user_form/<int:pk>/", views.CustomUserUpdateView.as_view(), name="user_form"),
     path("user_form/password/", views.UserPasswordChange.as_view(), name="password"),
-    path(
-        "password_change/", views.UserPasswordChange.as_view(), name="password_change"
-    ),
+    path("password_change/", views.UserPasswordChange.as_view(), name="password_change"),
     path(
         "password_change/done/",
         PasswordChangeDoneView.as_view(template_name="users/password_change_done.html"),
@@ -59,9 +55,7 @@ urlpatterns = [
     ),
     path(
         "password_reset/complete/",
-        PasswordResetCompleteView.as_view(
-            template_name="users/password_reset_complete.html"
-        ),
+        PasswordResetCompleteView.as_view(template_name="users/password_reset_complete.html"),
         name="password_reset_complete",
     ),
     path("user_list/", views.UserListView.as_view(), name="user_list"),

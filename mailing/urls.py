@@ -9,9 +9,7 @@ urlpatterns = [
     path("message_new/", views.MessageCreateView.as_view(), name="message_new"),
     path("message/<int:pk>/", views.MessageDetailView.as_view(), name="message"),
     path("message_list/", views.MessageListView.as_view(), name="message_list"),
-    path(
-        "message_edit/<int:pk>/", views.MessageUpdateView.as_view(), name="message_edit"
-    ),
+    path("message_edit/<int:pk>/", views.MessageUpdateView.as_view(), name="message_edit"),
     path(
         "message_delete/<int:pk>/",
         views.MessageDeleteView.as_view(),
@@ -33,9 +31,7 @@ urlpatterns = [
     path("mailing_list/", views.MailingListView.as_view(), name="mailing_list"),
     path("mailing/<int:pk>/", views.MailingDetailView.as_view(), name="mailing"),
     path("mailing_new/", views.MailingCreateView.as_view(), name="mailing_new"),
-    path(
-        "mailing_edit/<int:pk>/", views.MailingUpdateView.as_view(), name="mailing_edit"
-    ),
+    path("mailing_edit/<int:pk>/", views.MailingUpdateView.as_view(), name="mailing_edit"),
     path(
         "mailing_delete/<int:pk>/",
         views.MailingDeleteView.as_view(),
@@ -51,7 +47,5 @@ urlpatterns = [
         views.SendAttemptDetailView.as_view(),
         name="send_attempt",
     ),
-    path(
-        "send_mailing/<int:pk>/", views.SendMailingView.as_view(), name="send_mailing"
-    ),
+    path("send_mailing/<int:pk>/", views.SendMailingView.as_view(), name="send_mailing"),
 ]

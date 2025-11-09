@@ -32,9 +32,7 @@ class Command(BaseCommand):
                     error_count += 1
 
             self.stdout.write(
-                self.style.SUCCESS(
-                    f"Рассылки отправлены. Успешно: {success_count}, Ошибок: {error_count}"
-                )
+                self.style.SUCCESS(f"Рассылки отправлены. Успешно: {success_count}, Ошибок: {error_count}")
             )
 
         except Exception as e:

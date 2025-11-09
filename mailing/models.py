@@ -14,9 +14,7 @@ class Recipient(models.Model):
         null=True,
         verbose_name="ФИО получателя",
     )
-    comment = models.TextField(
-        max_length=150, default="", blank=True, null=True, verbose_name="Комментарий"
-    )
+    comment = models.TextField(max_length=150, default="", blank=True, null=True, verbose_name="Комментарий")
     owner = models.ForeignKey(
         CustomUser,
         on_delete=models.CASCADE,
@@ -50,9 +48,7 @@ class Message(models.Model):
         null=True,
         verbose_name="Тема сообщения",
     )
-    text = models.TextField(
-        default="", blank=True, null=True, verbose_name="Текст сообщения"
-    )
+    text = models.TextField(default="", blank=True, null=True, verbose_name="Текст сообщения")
     owner = models.ForeignKey(
         CustomUser,
         on_delete=models.CASCADE,
@@ -89,12 +85,8 @@ class Mailing(models.Model):
     ]
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
-    started_at = models.DateTimeField(
-        blank=True, null=True, verbose_name="Начало рассылки"
-    )
-    finished_at = models.DateTimeField(
-        blank=True, null=True, verbose_name="Завершение рассылки"
-    )
+    started_at = models.DateTimeField(blank=True, null=True, verbose_name="Начало рассылки")
+    finished_at = models.DateTimeField(blank=True, null=True, verbose_name="Завершение рассылки")
     status = models.CharField(
         max_length=10,
         choices=STATUS_CHOICES,
@@ -108,9 +100,7 @@ class Mailing(models.Model):
         verbose_name="Сообщение",
         blank=True,
     )
-    recipients = models.ManyToManyField(
-        Recipient, related_name="mailings", verbose_name="Получатели"
-    )
+    recipients = models.ManyToManyField(Recipient, related_name="mailings", verbose_name="Получатели")
     owner = models.ForeignKey(
         CustomUser,
         on_delete=models.CASCADE,
@@ -144,9 +134,7 @@ class SendAttempt(models.Model):
         (STATUS_UNSUCCES, "не успешно"),
     ]
 
-    attempt_datetime = models.DateTimeField(
-        default=timezone.now, verbose_name="Дата попытки"
-    )
+    attempt_datetime = models.DateTimeField(default=timezone.now, verbose_name="Дата попытки")
     status = models.CharField(
         max_length=10,
         choices=STATUS_CHOICES,

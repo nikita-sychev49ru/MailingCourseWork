@@ -147,9 +147,7 @@ class RecipientDeleteView(LoginRequiredMixin, DeleteView):
         recipient = get_object_or_404(Recipient, id=kwargs.get("pk"))
         user = self.request.user
         if user != recipient.owner:
-            return HttpResponseForbidden(
-                "У вас нет прав для удаления профиля получателя рассылки"
-            )
+            return HttpResponseForbidden("У вас нет прав для удаления профиля получателя рассылки")
         recipient.delete()
         return redirect("mailing:recipient_list")
 
@@ -251,8 +249,7 @@ class SendAttemptListView(LoginRequiredMixin, ListView):
         context["unsucessful_attempts"] = attempts.filter(status="не успешно").count()
         context["sending_mails"] = 0
         context["sending_mails"] = sum(
-            attempt.mailing.recipients.count()
-            for attempt in attempts.filter(status="успешно")
+            attempt.mailing.recipients.count() for attempt in attempts.filter(status="успешно")
         )
         return context
 
@@ -263,9 +260,7 @@ class SendAttemptListView(LoginRequiredMixin, ListView):
         cache_key = f"mailings_attempts_user_{self.request.user.pk}"
         queryset = cache.get(cache_key)
         if not queryset:
-            queryset = SendAttempt.objects.filter(owner=self.request.user).order_by(
-                "attempt_datetime"
-            )
+            queryset = SendAttempt.objects.filter(owner=self.request.user).order_by("attempt_datetime")
             cache.set(cache_key, queryset, 60 * 15)
         return queryset
 

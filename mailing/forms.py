@@ -55,9 +55,7 @@ class RecipientForm(forms.ModelForm):
                 "placeholder": "Почта получателя",
             }
         )
-        self.fields["recipient_name"].widget.attrs.update(
-            {"placeholder": "ФИО получателя"}
-        )
+        self.fields["recipient_name"].widget.attrs.update({"placeholder": "ФИО получателя"})
         self.fields["comment"].widget.attrs.update({"placeholder": "Комментарий"})
 
 
@@ -84,9 +82,7 @@ class MailingForm(forms.ModelForm):
 
         if self.user:
             self.fields["message"].queryset = Message.objects.filter(owner=self.user)
-            self.fields["recipients"].queryset = Recipient.objects.filter(
-                owner=self.user
-            )
+            self.fields["recipients"].queryset = Recipient.objects.filter(owner=self.user)
 
         self.fields["message"].lable = "Сообщение"
         self.fields["started_at"].help_text = (

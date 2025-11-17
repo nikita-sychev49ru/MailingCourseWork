@@ -1,0 +1,31 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Отправка рассылки{% endblock %}
+
+{% block content %}
+{% include 'mailing/header.html' %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="text-success mb-3">
+                        <h1>✅</h1>
+                    </div>
+                    <h3 class="card-title text-success">Рассылка в обработке!</h3>
+                    <p class="text-muted">Рассылка "{{ mailing.message.topik }}" поставлена в очередь на отправку.</p>
+                    {% if task_id %}
+                        <p><small>ID задачи: {{ task_id }}</small></p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'mailing:mailing_list' %}" class="btn btn-primary">К списку рассылок</a>
+                <a href="{% url 'mailing:send_attempt_list' %}" class="btn btn-secondary">Посмотреть попытки отправки</a>
+                <a href="{% url 'mailing:home' %}" class="btn btn-outline-secondary">На главную</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

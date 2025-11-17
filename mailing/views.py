@@ -10,6 +10,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from mailing.forms import MessageForm, RecipientForm, MailingForm, MailingManagerForm
 from mailing.models import Message, Recipient, Mailing, SendAttempt
 from mailing.services import send_message
+from mailing.tasks import send_mailing_task
 from django.core.cache import cache
 
 
@@ -274,21 +275,17 @@ class SendAttemptDetailView(LoginRequiredMixin, DetailView):
 
 
 class SendMailingView(View):
-
     def get(self, request, pk):
         mailing = get_object_or_404(Mailing, pk=pk, owner=request.user)
 
-        success, attempt = send_message(mailing.pk, request)
+        task = send_mailing_task.delay(mailing.pk)
 
-        if success:
-            messages.success(request, "Рассылка успешно отправлена!")
-        else:
-            messages.error(request, "Рассылка не отправлена. Проверьте детали.")
+        messages.success(request, f'Рассылка "{mailing.message.topik}" поставлена в очередь!')
 
         context = {
-            "success": success,
+            "success": True,
             "mailing": mailing,
-            "attempt": attempt,
+            "task_id": task.id,
         }
 
         return render(request, "mailing/send_mailing.html", context)

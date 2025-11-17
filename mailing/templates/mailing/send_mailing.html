@@ -1,33 +1,31 @@
 {% extends 'mailing/base.html' %}
 
-{% block title %}Отчет об успешности отправки{% endblock %}
+{% block title %}Отправка рассылки{% endblock %}
 
 {% block content %}
 {% include 'mailing/header.html' %}
 <div class="container mt-5">
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card" style="margin-bottom: 50px;">
+        <div class="col-md-8">
+            <div class="card">
                 <div class="card-body text-center">
-                    {% if success %}
                     <div class="text-success mb-3">
-                        <i class="fas fa-check-circle fa-5x"></i>
+                        <h1>✅</h1>
                     </div>
-                    <h3 class="card-title text-success">Рассылка успешно отправлена!</h3>
-                    <p class="text-muted">Сообщения доставлены получателям.</p>
-                    {% else %}
-                    <div class="text-danger mb-3">
-                        <i class="fas fa-exclamation-circle fa-5x"></i>
-                    </div>
-                    <h3 class="card-title text-danger">Рассылка не отправлена</h3>
-                    <p class="text-muted">Произошла ошибка при отправке.</p>
+                    <h3 class="card-title text-success">Рассылка в обработке!</h3>
+                    <p class="text-muted">Рассылка "{{ mailing.message.topik }}" поставлена в очередь на отправку.</p>
+                    {% if task_id %}
+                        <p><small>ID задачи: {{ task_id }}</small></p>
                     {% endif %}
                 </div>
             </div>
+
+            <div class="text-center mt-3">
+                <a href="{% url 'mailing:mailing_list' %}" class="btn btn-primary">К списку рассылок</a>
+                <a href="{% url 'mailing:send_attempt_list' %}" class="btn btn-secondary">Посмотреть попытки отправки</a>
+                <a href="{% url 'mailing:home' %}" class="btn btn-outline-secondary">На главную</a>
+            </div>
         </div>
-        <a href="{% url 'mailing:send_attempt' attempt.pk %}" class="btn btn-warning btn-sm">Посмотреть отчет о попытке рассылки</a>
-        <a href="{% url 'mailing:send_attempt_list' %}" class="btn btn-sm" style="color: black; background: burlywood; margin: 10px;">К списку попыток рассылок</a>
-        <a href="{% url 'mailing:home' %}" class="btn btn-sm" style="color: black; background: #C26C4A;">Вернуться на главную</a>
     </div>
 </div>
 {% endblock %}
